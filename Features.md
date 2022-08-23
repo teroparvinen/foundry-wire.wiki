@@ -161,6 +161,21 @@ Similarly, only damage rows that have a flavor text containing the name of the v
 
 Whenever an actor with concentration is damaged, they will be prompted for a concentration saving throw. If the save is not successful, concentration will be dropped along with any applied effects.
 
+# Escape key revamp
+
+The escape key has been reworked, and it now does the following, one at a time starting from the top:
+
+- Close any open context menu
+- Return to the chat tab
+- Return to token controls
+- Release any targets currently active
+
+These actions have been removed and will not be performed:
+
+- Close open UI windows
+- Release controlled objects (i.e. remove selection)
+- Toggle the main menu
+
 # Turn switching hot keys
 
 WIRE allows you to bind a hot key to move to the next turn (N by default) or the last turn (shift-N by default).
