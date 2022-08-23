@@ -1,0 +1,1 @@
+This page will contain some example setups to illustrate the capabilities of the system. I strongly recommend grabbing the WIRE-SRD module though and checking out some examples from there after the basic principle becomes familiar. It is likely that the module will be better up to date than this document.
