@@ -78,6 +78,12 @@ Each row can be given a halving option from the set **None on save/miss**, **Hal
 
 Each activation of an item (see the page on how WIRE works) only activates damage and effects of a certain **application type**, the options being **immediate**, **delayed** and **over time**. All other entries are considered to not exist for the purposes of a particular roll or activation. So things like _Moonbeam_ that only have damage applied on the target's turn should not have any damage rows of the immediate type and no damage roll will be made as part of the initial casting.
 
+# Extended effect changes
+
+Changes can be added to effects that give the target advantage or disadvantage on various kinds of attacks, saves or checks. Others cause all healing or damage of a certain type to always be maximised or minimised.
+
+See the effect flags page for full information on this.
+
 # A skill check as an option to a save
 
 ![Web](https://user-images.githubusercontent.com/1235386/186148295-c89d4d05-5b51-4a50-888c-735f71a46006.png)
@@ -94,13 +100,55 @@ The damage can be applied or undone using the buttons on the card. The card also
 
 Damage resistance, immunity and vulnerability are taken into account when calculating damage (see below) and the results of the calculation are displayed on the card.
 
+### Damage cards from rolls
+
+![Roll context menu](https://user-images.githubusercontent.com/1235386/186153104-43cb4b43-fb89-4799-8a94-6fb4c7965c35.png)
+
+Any chat roll can be converted into a damage card using the right click context menu. If any tokens are targeted, the damage will be applied to them. If there are no targets, selected tokens will be used.
+
 # Damage resistance, immunity and vulnerability
+
+WIRE takes into account damage types when calculating damage and applies damage resistance, immunity and vulnerability.
+
+Try to keep this in mind and apply a damage type as flavor text for any bonus dice. For example, if a spell gives an actor a melee weapon damage boost (the `data.bonuses.mwak.damage` change key, see the page on available effect flags). Specify the value as e.g. `+1d6[fire]` to make sure the type is accounted for properly.
 
 # Template handling
 
+WIRE makes two special cases when handling area templates.
+
+- Instant cast spells like _Burning Hands_ get their template automatically removed after the targets have been confirmed.
+- Effects with a range of **self** and an area with a **sphere** or a **radius** unit get automatically stuck to the caster and move around with them.
+
 # Variants
+
+Items can be given variants that are selected first whenever activated.
+
+![Enhance Ability variants](https://user-images.githubusercontent.com/1235386/186150588-63ab3c6e-7e37-4356-a9cd-9cb2ec517006.png)
+
+To enable variants, a bit of scripting on the item macro needs to be done.
+
+![Enhance Ability macro](https://user-images.githubusercontent.com/1235386/186150778-12daa345-f9e1-4ba9-8cf2-b3b9a1bfdf4e.png)
+
+When a variant is selected, only the effects whose name contain the given variant are activated.
+
+![Enhance Ability effects](https://user-images.githubusercontent.com/1235386/186151584-14492874-394e-434e-9ac4-4e13dd74ada2.png)
+
+Similarly, only damage rows that have a flavor text containing the name of the variant will be included in the roll.
+
+![Enhance Ability damage](https://user-images.githubusercontent.com/1235386/186151876-6e2922cc-8606-40c2-a58e-8b4e914eb412.png)
+
+# Concentration check
+
+![Concentration check](https://user-images.githubusercontent.com/1235386/186152804-13c03671-5a1a-4dcb-bd90-74e69241ab8c.png)
+
+Whenever an actor with concentration is damaged, they will be prompted for a concentration saving throw. If the save is not successful, concentration will be dropped along with any applied effects.
 
 # Turn switching hot keys
 
+WIRE allows you to bind a hot key to move to the next turn (N by default) or the last turn (shift-N by default).
+
 # Round and turn change notifications
 
+![Round and turn notifications](https://user-images.githubusercontent.com/1235386/186152203-5f8eae54-8a41-4c0a-8e21-3cae889582bf.png)
+
+Notifications can be shown for round and turn changes. NPC turn notifications are only shown to the GM. These can help when scrolling back through the chat log and for awakening sleeping players.
