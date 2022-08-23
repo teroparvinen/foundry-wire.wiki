@@ -54,6 +54,24 @@ The most common location for conditions is on an applied effect. These are copie
 
 ![Divine Smite effect conditions](https://user-images.githubusercontent.com/1235386/186145303-e92ed19f-4828-4009-907c-112cf8a0a4fb.png)
 
+### Some examples
+
+Here a Goblin has been targeted by a _Hold Person_ spell. When the turn passes on, the GM automatically gets a save card.
+
+![End effect on a save](https://user-images.githubusercontent.com/1235386/186172503-dc2b15c3-fa79-4a6f-abe0-679c749ba5e4.png)
+
+Here the _Hold Person_ spell's effect has been given the condition and updater: **End of target's turn** → **End the effect on a save**.
+
+In this example, _Heat Metal_ has been cast on a target. It requires the caster to take a bonus action to apply the damage on any given turn, so the player is presented with an option to apply it:
+
+![Take an action](https://user-images.githubusercontent.com/1235386/186173251-8f0380e4-b6ff-4090-9595-9093863641d2.png)
+
+If the player chooses to take the action and presses the button, a new chat card is given with the options to cause more damage (and apply the accompanying disadvantages to the target):
+
+![Heat Metal over time damage](https://user-images.githubusercontent.com/1235386/186173669-51c3523a-b1cd-4b19-9dd4-52f1c1f4a617.png)
+
+This was accomplished by a condition updater pair of: **As an action** → **Activate over time damage and effects**. Note that no saving throw was presented because the damage was marked as "Always full".
+
 # Updaters
 
 Updaters are what happen as a result of a condition being triggered. These generally fall into three categories:
