@@ -1,5 +1,7 @@
 # Item rolling
 
+Items are the activatable things on an actors character sheet. Items in the inventory, but also special abilities ("features") and spells fall into this category. Activating an item by clicking the d20 icon is referred to as rolling the item.
+
 Performing any item roll will be done through WIRE. WIRE represents one roll as one chat card, the card progressing through various stages  depending on the properties of the item (whether it is an attack, requires a save, has damage, has associated effects etc.).
 
 After the process is complete and any targeting, attack rolls, saves and damage rolls are done, separate damage cards are presented to apply any resulting damage (see below) and any effects defined for the item (on the effects tab, rarely used in the dnd5e system out of the box) are applied according to how they are set up (see below).
