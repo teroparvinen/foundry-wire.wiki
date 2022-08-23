@@ -51,7 +51,7 @@ return this.applyDefaultTargetsAsEffective( // Effective means no attack/save ne
 );
 ```
 
-# Macro flow evaluation
+### Macro flow evaluation
 
 Each flow in a macro comprises of four kinds of instructions:
 
@@ -253,7 +253,7 @@ return this.pick(
 
 Finally, the answer to the question you might be asking: What is the `this`?. All this is executed inside a special environment, and all the calls refer to the environment in question. In practice, that's just how it is so don't worry about it, just remember the `this` and to call `this.attackCompleted` at the end of an attack.
 
-# Custom steps
+### Custom steps
 
 So you can reorder the steps, but you can also define your own steps. The way this works is that you call `this.registerFlowStep(name, runAsRoller, fn)` inside the macro and use `this.performCustomStep(name)` inside the flow definition.
 
@@ -339,3 +339,14 @@ The parameters for `registerFlowStep` are:
 - A callback that will be called in the proper place in the sequence. It gets the activation as its parameter and can access and change many properties of the running activation. Here we're manually chucking in a damage roll part without an actual roll.
 
 This also illustrates skipping the default configuration dialog and requesting a custom one. Refer to a reference page detailing all the stuff you can call inside the macro for all the possibilities.
+
+# Custom configuration
+
+For custom configuration (the dialog that pops up when an item is rolled), use `this.requestCustomConfiguration` in the macro. It takes as a parameter a function that will be called when the item is rolled before the activation itself is started. It takes two parameters:
+
+- The item being rolled
+- An **use configuration** object, that contains information about the resources the activation will consume. See how in the _Lay on Hands_ example above the number of charges consumed is set.
+
+The default configuration dialog can be suppressed either by calling `this.skipConfigurationDialog()` in the macro or setting the `skipDefaultDialog` field to `true` in the use configuration.
+
+The custom configuration callback is expected to return an object that will be stored as an **activation configuration**, and it will be available in every custom step through `activation.config`. Some things like `spellLevel` (the level of a cast spell) and `upcastLevel` (how many levels it was upcast above the minimum) will be added there by default. It can also be updated between steps by calling `activation.assignConfig` with the updated object as a parameter.
