@@ -1,3 +1,5 @@
+Many of the features detailed here have options in the settings, and many can also be disabled there. Remember to check them out.
+
 # Item rolling
 
 Items are the activatable things on an actor's character sheet. Items in the inventory, but also special abilities ("features") and spells fall into this category. Activating an item by clicking the d20 icon is referred to as rolling the item.
@@ -60,7 +62,7 @@ The most common location for conditions is on an applied effect. These are copie
 
 Here a Goblin has been targeted by a _Hold Person_ spell. When the turn passes on, the GM automatically gets a save card.
 
-![End effect on a save](https://user-images.githubusercontent.com/1235386/186172503-dc2b15c3-fa79-4a6f-abe0-679c749ba5e4.png)
+![End effect on a save](https://user-images.githubusercontent.com/1235386/187714221-df67287d-0632-44ce-81a3-1b30c17580b8.png)
 
 Here the _Hold Person_ spell's effect has been given the condition and updater: **End of target's turn** → **End the effect on a save**.
 
@@ -88,7 +90,7 @@ There is a separate page available listing all the updaters available.
 
 Items have damage defined as any number of damage rows technically referred to as **damage parts**. Out of the box, dnd5e has a column for damage dice and the damage type (which WIRE brings meaning to). WIRE adds two columns.
 
-![Acid Arrow damage parts](https://user-images.githubusercontent.com/1235386/186146924-bbcacc87-2f27-4283-b76f-c141da0cf1b6.png)
+![Acid Arrow damage parts](https://user-images.githubusercontent.com/1235386/187713861-9f48e466-b994-4461-9fda-c7bb0b6093ae.png)
 
 ### Halving
 
@@ -104,11 +106,29 @@ Changes can be added to effects that give the target advantage or disadvantage o
 
 See the effect flags page for full information on this.
 
+### Some tips
+
+- Conditions such as an attack roll ending an effect can be applied to Convenient Effects as well.
+- It can be quite handy to make single shot conditions. For example, make a condition called "Advantaged" that gives an advantage to all attacks, but ends on the next attack.
+- Remember that you can make these conditions available to the players as well by flagging them as status effects. They will be available where all the other statuses are.
+
+# Versatile damage though a flag
+
+If a weapon has versatile damage, it will be used in place of the first immediate damage row for the item if the actor has the `flags.wire.damage.versatile` flag.
+
+**Tip:** Following the tip above, make a condition called something like "Two-Handed" and add this flag to that and make it a status condition, available to the players.
+
 # A skill check as an option to a save
 
 ![Web](https://user-images.githubusercontent.com/1235386/186148295-c89d4d05-5b51-4a50-888c-735f71a46006.png)
 
 Some spells or abilities require the target to make a skill check rather than a saving throw to be released from its effects. The above example is from the _Web_ spell, where initial contact with the web requires a dex save, but failing that, getting released requires a strength check. The roll used depends on which updater is selected for the condition on the effect.
+
+# Spell level scaling interval
+
+![Spell level scaling interval](https://user-images.githubusercontent.com/1235386/187714664-e9e8cfec-f64a-4c2d-abaf-1160cf614026.png)
+
+Some spells do not scale every level, but e.g. every other level. WIRE adds a field for this and uses it in damage calculations.
 
 # Damage cards
 
@@ -132,12 +152,26 @@ WIRE takes into account damage types when calculating damage and applies damage 
 
 Try to keep this in mind and apply a damage type as flavor text for any bonus dice. For example, if a spell gives an actor a melee weapon damage boost (the `data.bonuses.mwak.damage` change key, see the page on available effect flags). Specify the value as e.g. `+1d6[fire]` to make sure the type is accounted for properly.
 
+# Damaged conditions for NPCs
+
+WIRE automatically adds the "Wounded" condition (that comes with Convenient Effects) when an NPC's hit points fall below a threshold, typically 50%.
+
+If you create a custom condition called "Damaged", it will be applied if the NPC has taken any damage.
+
+These can create flavour and give player's some sense of progress, and the damaged condition is useful for some spells like _Toll the Dead_.
+
 # Template handling
 
 WIRE makes two special cases when handling area templates.
 
 - Instant cast spells like _Burning Hands_ get their template automatically removed after the targets have been confirmed.
 - Effects with a range of **self** and an area with a **sphere** or a **radius** unit get automatically stuck to the caster and move around with them.
+
+# Auras
+
+![image](https://user-images.githubusercontent.com/1235386/187717107-f06a4205-f731-4338-aca8-2ef377b9b26b.png)
+
+Some area effects centered on the effect originator can be quite distracting when moved around as a template and others are passive effects that have no opportunity for template placement. WIRE supports auras that automatically apply to tokens around the originator. Their radius is taken from the item properties. The range must be "Self" and the target a radius.
 
 # Variants
 
@@ -187,3 +221,7 @@ WIRE allows you to bind a hot key to move to the next turn (N by default) or the
 ![Round and turn notifications](https://user-images.githubusercontent.com/1235386/186152203-5f8eae54-8a41-4c0a-8e21-3cae889582bf.png)
 
 Notifications can be shown for round and turn changes. NPC turn notifications are only shown to the GM. These can help when scrolling back through the chat log and for awakening sleeping players.
+
+# Focus on NPC on turn change
+
+When the current turn shifts to an NPC, the GM will be focused at that token's location and the token will be selected.
