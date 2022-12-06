@@ -105,3 +105,34 @@ This applies effects only, without a new chat message or a chance to do saves or
 ### End the effect (on a save/on an ability check)
 
 End the effect, optionally as a result of a successful save or check. The save or check will get a chat message. If this is put on the item, it will operate on the concentration/master effect, ending the whole spell.
+
+# Custom updaters
+
+The ultimate in customization are custom updaters. These are for the situations where the effect calls for something so specialised that using the standard flow of things is not adequate. You use custom updaters by specifying them in the item macro and adding a condition on the item or on an effect from the item and have the condition trigger the custom updater.
+
+Here is an example from _Warding Bond_.
+
+```
+this.registerUpdater("Take Warding Bond damage", false, async (condition, item, effect, details) => {
+    const actor = item.actor;
+    console.log("Damage", actor.name, details.damageAmount);
+    game.wire.DamageCard.makeForActor(actor, actor, details.damageAmount);
+});
+```
+
+The updater is registered using the `registerUpdater` method. The parameters it takes are:
+
+- The string displayed in the updater drop down
+- Whether the updater needs to be ran as the GM (if `true`, make sure you don't use any dialogs, targets or selection info)
+- A callback to invoke when the condition is triggered
+
+The parameters to the callback are:
+
+- The identifier of the condition which triggered the updater
+- The item in question
+- The effect containing the condition (can be null in some immediately triggering cases)
+- An object containing extra information related to the triggering condition
+
+Once the registration is done and the macro saved, it can be selected as an updater:
+
+![image](https://user-images.githubusercontent.com/1235386/205930526-ac5f5d2d-49c1-44b8-b4e5-fb8430293f4d.png)
