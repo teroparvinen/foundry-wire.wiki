@@ -10,13 +10,17 @@ After the process is complete and any targeting, attack rolls, saves and damage 
 
 The caused damage and applied effects are collectively referred to as _applications_ for the purpose of this documentation. They can be defined to be **immediate**, **delayed** or **over time**. Immediate applications are applied as part of the roll by default, delayed and over time are really only labels that define what to do when a condition (see below) requires something to happen later on after the initial roll is already completed.
 
+### Right click
+
+Right clicking on an item will fast-forward roll it, i.e. skip the attack configuration dialog (spells and such still present the spell level selector, though). This is much more useful with WIRE, as one of its primary goals is to remove the need to manually type in modifiers and bonuses.
+
 ### Modifiers
 
 It is good to be aware of the following available modifiers you can use when triggering the roll:
 
 - **Alt pressed:** Make the roll with advantage (applicable to attacks)
 - **Cmd/Ctrl pressed:** Make the roll with disadvantage (applicable to attacks)
-- **Shift pressed:** Ignore WIRE for the roll, falling back to the functionality from dnd5e
+- **Shift pressed:** Fast-forward the roll, skipping the attack configuration dialog.
 
 # Concentration / master effect
 
