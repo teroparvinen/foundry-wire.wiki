@@ -12,9 +12,15 @@ In Foundry, item rolls refer to the activation of items in an actor's inventory,
 
 See the main repository README for installation instructions and recommendations for complementary modules.
 
-## Wire-SRD
+## Compatible item modules
 
 There is a complementary module that contains items from the D&D SRD. I recommend seeing it for a number of examples and generally for getting a head start on adopting WIRE.
+
+There is also another module containing examples of how to do other items.
+
+The module has an importer for automatically converting items on a character to versions found in compatible compendiums.
+
+Check out the [wiki page containing more detailed information](https://github.com/teroparvinen/foundry-wire/wiki/Using-WIRE-compatible-compendiums).
 
 ## Contents
 
