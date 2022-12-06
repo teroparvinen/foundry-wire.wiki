@@ -10,7 +10,7 @@ This module contains WIRE compatible versions of the SRD items that come with th
 
 ### Wire Examples
 
-This module contains other helpful examples. This module you will need to install using the manifest link on the module's GitHub page.
+This module contains other helpful examples. This module you will need to install using the manifest link on the [module's GitHub page](https://github.com/teroparvinen/foundry-wire-examples).
 
 # Importing/upgrading items on a character
 
