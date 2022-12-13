@@ -116,11 +116,25 @@ See the effect flags page for full information on this.
 - It can be quite handy to make single shot conditions. For example, make a condition called "Advantaged" that gives an advantage to all attacks, but ends on the next attack.
 - Remember that you can make these conditions available to the players as well by flagging them as status effects. They will be available where all the other statuses are.
 
-# Versatile damage though a flag
+# Versatile and off-hand damage
 
-If a weapon has versatile damage, it will be used in place of the first immediate damage row for the item if the actor has the `flags.wire.damage.versatile` flag.
+When a damage roll is prompted for a weapon, the actors equipped item payload is inspected.
 
-**Tip:** Following the tip above, make a condition called something like "Two-Handed" and add this flag to that and make it a status condition, available to the players.
+- If the character has two light melee weapons equipped, they are considered capable of making an off-hand attack
+- If the character has the `flags.wire.dualWielder` flag and two melee weapons equipped, they are considered capable of making an off-hand attack
+- If the character has no shield, a single melee weapon equipped and the weapon has versatile damage, they are considered capable of making an attack using versatile damage.
+
+![Off hand damage](https://user-images.githubusercontent.com/1235386/207235230-d4e70b5a-7a64-4de8-be58-c73e272f3185.png)
+
+In these cases, an "Off hand" or "Versatile" button alternative is provided.
+
+Off hand attacks usually add a `-@mod` modifier to the damage roll, i.e. the ability bonus is removed. This negative modifier is not included if the actor has the `flags.wire.twoWeaponFighting` flag.
+
+When making a versatile attack, versatile damage will be used in place of the first immediate damage row for the item.
+
+A versatile attack is also triggered if a weapon has versatile damage and the actor has the `flags.wire.damage.versatile` flag.
+
+**Tip:** Make a condition called something like "Two-Handed", add this flag it and make it a status condition, available to the players.
 
 # A skill check as an option to a save
 
@@ -136,13 +150,13 @@ Some spells do not scale every level, but e.g. every other level. WIRE adds a fi
 
 # Damage cards
 
-![image](https://user-images.githubusercontent.com/1235386/186148757-a32cab2a-dc65-4e80-a44d-85ab2411372f.png)
+![Damage card](https://user-images.githubusercontent.com/1235386/207236819-ab214081-510e-4b7e-9539-ffbc0a7c1562.png)
 
 When an item causes damage, a damage card is created. If a spell causes damage to multiple targets, the card will include them all as a list. Damage affecting PCs is presented to the players, while damage to NPCs is only presented to the GM. In case a spell damages both, two damage cards are created.
 
 The damage can be applied or undone using the buttons on the card. The card also shows how much damage was done to hit points and/or temporary hit points and the amount of healing/gained temporary hit points.
 
-Damage resistance, immunity and vulnerability are taken into account when calculating damage (see below) and the results of the calculation are displayed on the card.
+Damage resistance, immunity and vulnerability and damage reduction are taken into account when calculating damage (see below) and the results of the calculation are displayed on the card.
 
 ### Damage cards from rolls
 
@@ -150,9 +164,9 @@ Damage resistance, immunity and vulnerability are taken into account when calcul
 
 Any chat roll can be converted into a damage card using the right click context menu. If any tokens are targeted, the damage will be applied to them. If there are no targets, selected tokens will be used.
 
-# Damage resistance, immunity and vulnerability
+# Damage resistance, immunity, vulnerability and reduction
 
-WIRE takes into account damage types when calculating damage and applies damage resistance, immunity and vulnerability.
+WIRE takes into account damage types when calculating damage and applies damage resistance, immunity, vulnerability and reduction.
 
 Try to keep this in mind and apply a damage type as flavor text for any bonus dice. For example, if a spell gives an actor a melee weapon damage boost (the `data.bonuses.mwak.damage` change key, see the page on available effect flags). Specify the value as e.g. `+1d6[fire]` to make sure the type is accounted for properly.
 
@@ -173,7 +187,7 @@ WIRE makes two special cases when handling area templates.
 
 # Auras
 
-![image](https://user-images.githubusercontent.com/1235386/187717107-f06a4205-f731-4338-aca8-2ef377b9b26b.png)
+![Aura of Protection](https://user-images.githubusercontent.com/1235386/207237051-dbf61a29-cbaa-4b4c-a68e-b4f1e3026116.png)
 
 Some area effects centered on the effect originator can be quite distracting when moved around as a template and others are passive effects that have no opportunity for template placement. WIRE supports auras that automatically apply to tokens around the originator. Their radius is taken from the item properties. The range must be "Self" and the target a radius.
 
@@ -200,6 +214,12 @@ Similarly, only damage rows that have a flavor text containing the name of the v
 ![Concentration check](https://user-images.githubusercontent.com/1235386/186152804-13c03671-5a1a-4dcb-bd90-74e69241ab8c.png)
 
 Whenever an actor with concentration is damaged, they will be prompted for a concentration saving throw. If the save is not successful, concentration will be dropped along with any applied effects.
+
+# Death save prompt
+
+![Death save](https://user-images.githubusercontent.com/1235386/207236377-dcc2ce9b-7168-4f0f-821f-e6bf789f2722.png)
+
+If a PC starts its turn at 0 hp and needs to do a death save, WIRE will prompt that from the player.
 
 # Escape key revamp
 
