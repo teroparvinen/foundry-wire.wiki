@@ -1,5 +1,7 @@
 Many of the features detailed here have options in the settings, and many can also be disabled there. Remember to check them out.
 
+_This page is current to version 0.10.4, but some screenshots may be from older versions and differ in some details from the latest version._
+
 # Item rolling
 
 Items are the activatable things on an actor's character sheet. Items in the inventory, but also special abilities ("features") and spells fall into this category. Activating an item by clicking the d20 icon is referred to as rolling the item.
@@ -136,6 +138,12 @@ A versatile attack is also triggered if a weapon has versatile damage and the ac
 
 **Tip:** Make a condition called something like "Two-Handed", add this flag it and make it a status condition, available to the players.
 
+# Effect immunity on a successful save
+
+![image](https://user-images.githubusercontent.com/1235386/208938432-1de781e3-f3c7-4bfa-80a7-c8b2813873dd.png)
+
+Some monster abilities give characters making a successful save immunity to consecutive applications. This can be enabled by selecting the checkbox. The immunity will apply to each character individually, both inflicting and receiving.
+
 # A skill check as an option to a save
 
 ![Web](https://user-images.githubusercontent.com/1235386/186148295-c89d4d05-5b51-4a50-888c-735f71a46006.png)
@@ -185,6 +193,11 @@ WIRE makes two special cases when handling area templates.
 - Instant cast spells like _Burning Hands_ get their template automatically removed after the targets have been confirmed.
 - Effects with a range of **self** and an area with a **sphere** or a **radius** unit get automatically stuck to the caster and move around with them.
 
+In the latter case, the template is also enlarged to expand to the specified range from the edge of the token. For example, the image below illustrates how a Spirit Guardians (15' radius) would work on a large character.
+
+![Self radius](https://user-images.githubusercontent.com/1235386/208937721-6b0e4aad-275a-4492-9fb7-06d4bd6dcd87.png)
+
+
 # Auras
 
 ![Aura of Protection](https://user-images.githubusercontent.com/1235386/207237051-dbf61a29-cbaa-4b4c-a68e-b4f1e3026116.png)
@@ -197,9 +210,9 @@ Items can be given variants that are selected first whenever activated.
 
 ![Enhance Ability variants](https://user-images.githubusercontent.com/1235386/186150588-63ab3c6e-7e37-4356-a9cd-9cb2ec517006.png)
 
-To enable variants, a bit of scripting on the item macro needs to be done.
+To enable variants, make sure the item has an activation condition and add the variants to the list.
 
-![Enhance Ability macro](https://user-images.githubusercontent.com/1235386/186150778-12daa345-f9e1-4ba9-8cf2-b3b9a1bfdf4e.png)
+![Enhance Ability variant list](https://user-images.githubusercontent.com/1235386/208936697-a7fe88d7-3827-4042-961a-d82d0cee0652.png)
 
 When a variant is selected, only the effects whose name contain the given variant are activated.
 
