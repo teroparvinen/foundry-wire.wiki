@@ -24,14 +24,7 @@ Sometimes the **item** will need multiple **active effects** to operate properly
 
 ## Mephit Death Burst
 
-Set up the basic properties
-
-- Create the ability
-- Make sure the activation is empty
-- Give it a target of "5 Feet Radius"
-- Give it a range of "Self"
-- Add a damage row for 1d8 slashing damage, half on a save (immediate application)
-- Enter in the Dexterity DC 10 save
+_For passives the activation should be empty. The Target and Range properties will only show up if the item has at least one transfer effect, so it needs to come first._
 
 Create the passive effect
 
@@ -70,18 +63,19 @@ What this does is
         - Figuring out the affected targets (the `removeSelfTarget` parameter makes it so the Mephit is not affected)
         - Roll and apply damage (and effects, if we had any)
 
+Finish by setting up the basic properties
+
+- Make sure the activation is empty
+- Give it a target of "5 Feet Radius"
+- Give it a range of "Self"
+- Add a damage row for 1d8 slashing damage, half on a save (immediate application)
+- Enter in the Dexterity DC 10 save
+
 ## Ghast Stench
 
-Enter in basic properties
+_For passives the activation should be empty. The Target and Range properties will only show up if the item has at least one transfer effect, so it needs to come first._
 
-- Create the ability
-- Make sure activation is empty
-- Target: 5 Feet Radius
-- Range: Self
-- Saving throw Con DC 10
-- Successful save gives immunity: checked
-
-Now create the effects.
+Create the ability and the effects.
 
 First, the transfer effect:
 
@@ -124,15 +118,17 @@ What this does is
 
 This should now work. The effect is recreated and restarted every time you create a new Ghast token or change some values on the item. If you don't like the players to see the template before they get stenched, you can deactivate the effect on the Ghast. I strongly recommend Visual Active Effects for this since it includes options for both inactivating and removing active effects, both of which have their place.
 
-## Balor Fire Aura
-
 Enter in basic properties
 
-- Create the ability
 - Make sure activation is empty
 - Target: 5 Feet Radius
 - Range: Self
-- Add a damage row: 3d6 fire. Make sure the row is set to *over time*.
+- Saving throw Con DC 10
+- Successful save gives immunity: checked
+
+## Balor Fire Aura
+
+_For passives the activation should be empty. The Target and Range properties will only show up if the item has at least one transfer effect, so it needs to come first._
 
 Create the passive effect
 
@@ -158,3 +154,10 @@ return this.pick(
 ```
 
 See how this is almost the same as the Ghast Stench above. The difference is that the Ghast Stench needed a template up front (`isImmediateApplication`) and the Fire Aura needs it every turn when the damage is triggered (`isOverTimeApplication`).
+
+Enter in basic properties
+
+- Make sure activation is empty
+- Target: 5 Feet Radius
+- Range: Self
+- Add a damage row: 3d6 fire. Make sure the row is set to *over time*.
